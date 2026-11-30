@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THE BOARD: design tokens
+   Sign-writer's palette, measured (CREATIVE_DIRECTION.md §7).
+   RED IS RESERVED FOR "CONTACT FREEDOM HOMES". Never red on ink.
+   ============================================================ */
+@theme {
+  --color-paper: #f3f1ec;
+  --color-wall: #e2ddd2;
+  --color-ink: #141a28;
+  --color-ink-2: #4a5163;
+  --color-red: #b2301c;
+  --color-red-deep: #8f2514;
+  --color-rule: #c7c0b2;
+  --color-paper-dim: #b9bdc7;
+
+  --font-sans: var(--font-archivo), "Arial Narrow", Arial, sans-serif;
+
+  --breakpoint-sm: 40rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 100rem;
+
+  --ease-camera: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --gutter: clamp(20px, 3.4vw, 44px);
+  --nav-h: 68px;
+  --max: 1680px;
+}
+
+html {
+  scroll-padding-top: calc(var(--nav-h) + 16px);
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  overflow-x: clip;
+  background: var(--color-wall);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  font-stretch: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ---------- type roles (one family, sign-writer's widths) ---------- */
+@utility t-board {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.88;
+  letter-spacing: 0;
+}
+@utility t-head {
+  font-stretch: 70%;
+  font-weight: 750;
+  text-transform: uppercase;
+  line-height: 0.92;
+  font-size: clamp(2.2rem, 4.6vw, 4.4rem);
+  text-wrap: balance;
+}
+@utility t-lead {
+  font-stretch: 100%;
+  font-weight: 400;
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+@utility t-price {
+  font-stretch: 85%;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.005em;
+}
+@utility t-meta {
+  font-stretch: 100%;
+  font-weight: 500;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+@utility t-label {
+  font-stretch: 110%;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ---------- actions ---------- */
+/* The one action: contact Freedom Homes. Red, square, never a pill. */
+@utility act-red {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7em 1.15em;
+  background: var(--color-red);
+  color: var(--color-paper);
+  font-weight: 650;
+  font-stretch: 90%;
+  transition: background-color 180ms var(--ease-camera);
+  &:hover {
+    background: var(--color-red-deep);
+  }
+}
+@utility act-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 48px;
+  padding: 0.7em 1.15em;
+  border: 1px solid currentColor;
+  font-weight: 650;
+  font-stretch: 90%;
+  transition:
+    background-color 180ms var(--ease-camera),
+    color 180ms var(--ease-camera);
+  &:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+}
+/* Red text action, used inside boards and register rows. */
+@utility act-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  min-height: 44px;
+  color: var(--color-red);
+  font-weight: 650;
+  font-stretch: 90%;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+  transition: text-decoration-thickness 160ms;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+@utility link-quiet {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: text-decoration-color 160ms;
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* ---------- motion: "lettered on" ---------- */
+@keyframes letter-on {
+  from {
+    clip-path: inset(-0.1em 100% -0.2em 0);
+  }
+  to {
+    clip-path: inset(-0.1em 0 -0.2em 0);
+  }
+}
+@keyframes draw-on {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Hero lettering paints on at load: pure CSS, no JS needed. */
+.letter-line {
+  display: block;
+  animation: letter-on 560ms var(--ease-camera) both;
+  animation-delay: calc(120ms + var(--i, 0) * 110ms);
+}
+/* Range boards: hidden for the wipe only once JS has confirmed the observer runs. */
+.js-reveal [data-reveal]:not(.inview) .letter-line {
+  clip-path: inset(-0.1em 100% -0.2em 0);
+  animation: none;
+}
+
+/* The street is painted along its length: one element animates, not every line. */
+/* Horizontal insets reach past the box so the ground line can run to the screen's edges. */
+@keyframes street-on {
+  from {
+    clip-path: inset(-20% calc(100% + 100vw) -20% -100vw);
+  }
+  to {
+    clip-path: inset(-20% -100vw -20% -100vw);
+  }
+}
+.draw {
+  animation: street-on 1500ms var(--ease-camera) 350ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .draw,
+  .letter-line,
+  .js-reveal [data-reveal] .letter-line {
+    clip-path: none !important;
+    animation: none !important;
+  }
+}
+
+/* screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- hero ---------- */
+.hero {
+  min-height: calc(100svh - var(--nav-h) - 34px);
+}
+.hero h1 .letter-line {
+  width: max-content;
+}
+/* Sized by the longest hand-set line ("FOR SALE AND TO LET") so lines never wrap. */
+.hero-board {
+  font-size: min(6.9vw, 11svh, 8.6rem);
+}
+@media (max-width: 63.99rem) {
+  .hero-board {
+    font-size: min(10.6vw, 6rem);
+  }
+}
+@media (max-width: 39.99rem) {
+  .hero-board {
+    font-size: 14.2vw;
+  }
+}
+/* landscape phones: size by height so the street still shows */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero-board {
+    font-size: min(7vw, 13svh);
+  }
+}
+
+/* ---------- menu ---------- */
+.menu-panel:not([hidden]) {
+  animation: menu-open 280ms var(--ease-camera) both;
+}
+@keyframes menu-open {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* ---------- range boards ---------- */
+.board-title {
+  font-size: clamp(2.1rem, 3.5vw, 3.4rem);
+  line-height: 0.92;
+}
+.board-price {
+  font-size: clamp(1.9rem, 3vw, 2.9rem);
+  line-height: 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.board .letter-line {
+  animation-duration: 760ms;
+}
+
+/* ---------- commercial: the land board ---------- */
+.land-board {
+  font-size: min(10.5vw, 9.5rem);
+  line-height: 0.86;
+}
+.land-board-place {
+  font-size: 0.42em;
+  line-height: 1;
+  margin-top: 0.35em;
+}
+.commercial-glyph {
+  width: 50%;
+  height: auto;
+  max-height: 120px;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+}
+.commercial-glyph path {
+  vector-effect: non-scaling-stroke;
+}
+.commercial-glyph text {
+  fill: var(--color-ink);
+  stroke: none;
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+/* ---------- papers ---------- */
+/* sized by the longest hand-set line so nothing wraps */
+.papers-statement {
+  font-size: min(5.1vw, 5.4rem);
+  line-height: 0.9;
+}
+.papers-quote {
+  color: var(--color-paper);
+  /* the inscription, as painted on Lagos walls: outlined, like brush lettering on render */
+  -webkit-text-stroke: 1px var(--color-paper);
+  color: transparent;
+  margin-block: 0.08em;
+}
+@media (max-width: 63.99rem) {
+  .papers-statement {
+    font-size: 8.6vw;
+  }
+}
+@media (max-width: 39.99rem) {
+  .papers-statement {
+    font-size: 14vw;
+  }
+}
+
+/* ---------- enquire ---------- */
+.enquire-number {
+  font-size: clamp(3.4rem, 11vw, 10rem);
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+
+.field-text {
+  min-height: 44px;
+  padding: 0 0.8em;
+  border: 1px solid var(--color-ink-2);
+  border-radius: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.field-text::placeholder {
+  color: var(--color-ink-2);
+}
+.field-text:hover {
+  border-color: var(--color-ink);
+}

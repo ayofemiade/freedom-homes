@@ -1,0 +1,161 @@
+/* ---------- controls ---------- */
+.seg {
+  border: 1px solid var(--color-ink);
+}
+.seg label {
+  position: relative;
+  cursor: pointer;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+.seg span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.95em;
+  font-weight: 600;
+  font-stretch: 90%;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color 160ms var(--ease-camera),
+    color 160ms var(--ease-camera);
+}
+.seg label + label span {
+  border-left: 1px solid var(--color-ink);
+}
+.seg input:checked + span {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+.seg label:hover input:not(:checked) + span {
+  background: var(--color-wall);
+}
+.seg input:focus-visible + span {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.field {
+  appearance: none;
+  min-height: 44px;
+  padding: 0 2.2em 0 0.8em;
+  border: 1px solid var(--color-ink-2);
+  border-radius: 0;
+  background-color: var(--color-paper);
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--color-ink) 50%),
+    linear-gradient(135deg, var(--color-ink) 50%, transparent 50%);
+  background-position:
+    calc(100% - 16px) 52%,
+    calc(100% - 11px) 52%;
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.field:hover {
+  border-color: var(--color-ink);
+}
+.field:disabled {
+  cursor: not-allowed;
+  color: var(--color-ink-2);
+  background-color: var(--color-wall);
+}
+
+/* ---------- register rows ---------- */
+.find-list {
+  margin-top: 0;
+}
+.find-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  grid-template-areas:
+    "glyph title title"
+    "glyph price act"
+    "glyph papers papers";
+  column-gap: 14px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--color-rule);
+}
+.find-glyph {
+  grid-area: glyph;
+  width: 48px;
+  height: 46px;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1;
+  margin-top: 2px;
+}
+.find-glyph path {
+  vector-effect: non-scaling-stroke;
+}
+.find-glyph text {
+  display: none;
+}
+.find-title {
+  grid-area: title;
+}
+.find-mode {
+  display: none;
+}
+.find-price {
+  grid-area: price;
+  margin-top: 6px;
+}
+.find-papers {
+  grid-area: papers;
+}
+.find-act {
+  grid-area: act;
+  align-self: center;
+}
+.find-papers .t-meta {
+  display: inline;
+  margin-left: 0.4em;
+}
+.find-price .t-meta {
+  display: inline;
+  margin-left: 0.35em;
+}
+
+@container (min-width: 60rem) {
+  .find-row {
+    grid-template-columns: 72px minmax(0, 1fr) 96px 190px 180px 110px;
+    grid-template-areas: "glyph title mode price papers act";
+    column-gap: 24px;
+    align-items: center;
+    padding: 14px 0;
+  }
+  .find-glyph {
+    width: 72px;
+    height: 52px;
+  }
+  .find-mode {
+    display: block;
+    grid-area: mode;
+  }
+  .find-price {
+    margin-top: 0;
+    text-align: right;
+  }
+  .find-act {
+    text-align: right;
+  }
+  .find-papers .t-meta,
+  .find-price .t-meta {
+    display: block;
+    margin-left: 0;
+  }
+  .find-row:hover {
+    background: color-mix(in srgb, var(--color-wall) 45%, transparent);
+  }
+}

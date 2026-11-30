@@ -1,0 +1,166 @@
+/* The street: one continuous elevation, five kinds of property. */
+.street-scroll {
+  position: relative;
+}
+.street {
+  position: relative;
+  width: 100%;
+  /* room for the labels under the ground line */
+  padding-bottom: 44px;
+  box-sizing: content-box;
+}
+.street-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 1.15;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.street-svg path {
+  vector-effect: non-scaling-stroke;
+}
+.street-svg .sil {
+  stroke: none;
+  fill: transparent;
+  transition: fill 200ms var(--ease-camera);
+}
+.street-svg .ground {
+  stroke-width: 1.5;
+}
+.street-svg .street-sign {
+  fill: var(--color-ink);
+  stroke: none;
+  font-family: var(--font-sans);
+  font-stretch: 62%;
+  font-weight: 800;
+  font-size: 17px;
+  letter-spacing: 0.02em;
+}
+
+/* the buttons sit over the drawing, one per kind */
+.street-buttons {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.street-buttons li {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+}
+.street-buttons button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-ink);
+}
+.street-buttons button:focus-visible {
+  outline-offset: 6px;
+}
+.street-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5em;
+  height: 34px;
+  padding-top: 10px;
+  font-stretch: 90%;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: border-color 180ms var(--ease-camera);
+}
+.street-count {
+  font-weight: 500;
+  color: var(--color-ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* hover / focus a button → the building it names fills with board white */
+.street:has(button[data-cat="commercial"]:is(:hover, :focus-visible))
+  g[data-cat="commercial"]
+  .sil,
+.street:has(button[data-cat="flats"]:is(:hover, :focus-visible))
+  g[data-cat="flats"]
+  .sil,
+.street:has(button[data-cat="houses"]:is(:hover, :focus-visible))
+  g[data-cat="houses"]
+  .sil,
+.street:has(button[data-cat="terraces"]:is(:hover, :focus-visible))
+  g[data-cat="terraces"]
+  .sil,
+.street:has(button[data-cat="land"]:is(:hover, :focus-visible))
+  g[data-cat="land"]
+  .sil {
+  fill: var(--color-paper);
+}
+.street-buttons button:is(:hover, :focus-visible) .street-label {
+  border-color: var(--color-ink);
+}
+
+.street-caption {
+  margin-top: 6px;
+  color: var(--color-ink-2);
+  text-align: right;
+}
+
+/* phones and portrait tablets: walk the street sideways */
+@media (max-width: 63.99rem) {
+  .street-scroll {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+  }
+  .street-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .street {
+    width: 1040px;
+  }
+  .street-buttons li {
+    scroll-snap-align: center;
+  }
+  .street-caption {
+    position: sticky;
+    left: 0;
+    text-align: left;
+    width: calc(100vw - var(--gutter) * 2);
+  }
+}
+
+.ground-local {
+  display: none;
+}
+.street-hint {
+  display: none;
+  font-weight: 650;
+  color: var(--color-ink);
+  margin-right: 0.6em;
+}
+@media (max-width: 63.99rem) {
+  .ground-bleed {
+    display: none;
+  }
+  .ground-local {
+    display: inline;
+  }
+  .street-hint {
+    display: inline;
+  }
+}

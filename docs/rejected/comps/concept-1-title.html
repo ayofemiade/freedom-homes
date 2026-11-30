@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Concept 1 · Title · Freedom Homes comp (MoyoCode concept)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{--lime:#ECE6DB;--paper:#F6F2EA;--ink:#1F1D1A;--ink2:#5C564C;--rule:#CFC6B7;--lat:#9C4426;--g:clamp(20px,3.4vw,44px)}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--lime);color:var(--ink);font:400 16px/1.55 "Public Sans",sans-serif;font-variant-numeric:tabular-nums}
+  .demo{background:var(--ink);color:var(--lime);font-size:12px;letter-spacing:.04em;padding:8px var(--g)}
+  header{display:flex;justify-content:space-between;align-items:center;padding:22px var(--g);border-bottom:1px solid var(--rule)}
+  .mark{font:500 22px/1 Newsreader,serif;letter-spacing:-.01em}
+  .mark small{display:block;font:500 10px/1.4 "Public Sans";letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-top:4px}
+  nav{display:flex;gap:28px;font-size:14px} nav a{color:inherit;text-decoration:none}
+  .cta{background:var(--lat);color:var(--paper);padding:12px 18px;font-weight:600;font-size:14px;text-decoration:none}
+  .hero{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g);padding:clamp(32px,6vh,72px) var(--g) 0}
+  h1{grid-column:1/9;font:300 min(7.2vw,15svh,9.5rem)/.92 Newsreader,serif;letter-spacing:-.035em;text-wrap:balance}
+  .lede{grid-column:1/6;font-size:18px;color:var(--ink2);max-width:34ch}
+  .plate{grid-column:9/13;grid-row:1/4;align-self:end}
+  .ph{aspect-ratio:4/5;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(92,86,76,.14) 11px 12px),var(--paper);border:1px solid var(--rule);display:grid;place-items:center;text-align:center;font-size:12px;color:var(--ink2);padding:24px}
+  .deed{border-top:1px solid var(--ink);margin-top:14px;padding-top:10px;display:grid;grid-template-columns:auto 1fr;gap:4px 18px;font-size:13px}
+  .deed dt{color:var(--ink2)} .deed dd{text-align:right}
+  .deed .doc{grid-column:1/3;border-top:1px solid var(--rule);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between}
+  .doc b{font:500 15px Newsreader,serif}
+  .search{grid-column:1/9;margin-top:28px;border-top:1px solid var(--ink);padding:22px 0 40px;font:300 clamp(22px,2.4vw,34px)/1.4 Newsreader,serif}
+  .search select{font:inherit;color:var(--lat);background:transparent;border:0;border-bottom:1px solid var(--lat);padding:0 4px;appearance:none;cursor:pointer}
+  .search button{font:600 14px "Public Sans";background:var(--ink);color:var(--paper);border:0;padding:14px 20px;margin-left:12px;vertical-align:middle;cursor:pointer}
+  .count{font:500 13px "Public Sans";color:var(--ink2);display:block;margin-top:10px}
+  .papers{background:var(--paper);margin-top:56px;padding:72px var(--g);display:grid;grid-template-columns:repeat(12,1fr);gap:var(--g)}
+  .papers h2{grid-column:1/6;font:300 clamp(36px,4.2vw,64px)/1 Newsreader,serif;letter-spacing:-.02em}
+  .papers p{grid-column:1/6;color:var(--ink2);margin-top:18px}
+  .idx{grid-column:7/13;list-style:none;padding:0}
+  .idx li{display:grid;grid-template-columns:1fr auto;border-top:1px solid var(--rule);padding:16px 0;font:400 24px Newsreader,serif}
+  .idx li span{font:500 13px "Public Sans";color:var(--ink2);align-self:center}
+  .idx li:last-child{border-bottom:1px solid var(--rule)}
+  .note{grid-column:7/13;font-size:13px;color:var(--ink2)}
+  @media (max-width:820px){nav{display:none}.hero{grid-template-columns:1fr}h1,.lede,.plate,.search,.papers h2,.papers p,.idx,.note{grid-column:1/-1;grid-row:auto}h1{font-size:13.5vw}.papers{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="demo">Independent concept by MoyoCode · Not the official Freedom Homes website · Listing data from a 30 November 2026 research snapshot</div>
+<header>
+  <div class="mark">Freedom Homes<small>Omole Phase 1 · Ikeja · Lagos</small></div>
+  <nav><a href="#">Properties</a><a href="#">Locations</a><a href="#">Commercial &amp; land</a><a href="#">Title documents</a></nav>
+  <a class="cta" href="#">Enquire on WhatsApp</a>
+</header>
+<main>
+  <section class="hero">
+    <h1>A property is only as good as its title.</h1>
+    <p class="lede">Homes, land and commercial property for sale and rent across Lagos. Where a listing states its title document, we put it first.</p>
+    <figure class="plate">
+      <div class="ph">Listing photograph<br />FH-3557289<br /><br />Awaiting permission from Freedom Homes</div>
+      <dl class="deed">
+        <dt>Newly built 5 bedroom detached house</dt><dd></dd>
+        <dt>Banana Island, Ikoyi</dt><dd>For sale</dd>
+        <dt>Price</dt><dd>₦7,000,000,000</dd>
+        <div class="doc"><span>Title document stated in listing</span><b>C of O</b></div>
+      </dl>
+    </figure>
+    <form class="search" onsubmit="event.preventDefault()">
+      I want to <select id="m"><option value="sale">buy</option><option value="rent">rent</option></select>
+      <select id="t"><option value="">any property</option><option>a detached duplex</option><option>a flat</option><option>land</option><option>commercial property</option></select>
+      in <select id="a"><option value="">anywhere in Lagos</option></select>
+      <button>Show properties</button>
+      <span class="count" id="c"></span>
+    </form>
+  </section>
+  <section class="papers">
+    <h2>What the papers say, before you ask.</h2>
+    <p>Of 99 listings in the 30 November 2026 snapshot, 44 state a title document. We show it on every property where it is stated, and say so plainly where it is not.</p>
+    <ul class="idx" id="idx"></ul>
+    <p class="note">Title documents are as stated in each listing. Freedom Homes has not independently verified them for this demo. Have every document reviewed by your own lawyer before any transaction.</p>
+  </section>
+</main>
+<script src="listings.js"></script>
+<script>
+  const L=window.LISTINGS, a=document.getElementById("a");
+  [...new Set(L.map(l=>l.area))].sort().forEach(x=>a.add(new Option(x,x)));
+  const tmap={"a detached duplex":/Detached Duplex/,"a flat":/Flats|Block Of Flats/,"land":/^Land/,"commercial property":/^Commercial/};
+  function run(){const m=document.getElementById("m").value,t=document.getElementById("t").value,ar=a.value;
+    const n=L.filter(l=>l.mode===m&&(!ar||l.area===ar)&&(!t||tmap[t].test(l.type))).length;
+    document.getElementById("c").textContent=n+" matching listing"+(n===1?"":"s")+" in the snapshot";}
+  document.querySelectorAll("select").forEach(s=>s.onchange=run);run();
+  const c={};L.forEach(l=>{if(l.titleDocument)c[l.titleDocument]=(c[l.titleDocument]||0)+1});
+  document.getElementById("idx").innerHTML=Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([k,v])=>`<li>${k}<span>${v} listings</span></li>`).join("")+`<li>Not stated in listing<span>${L.filter(l=>!l.titleDocument).length} listings · ask us</span></li>`;
+</script>
+</body>
+</html>
